@@ -94,6 +94,9 @@ export default function OrderDetailsForm({
         description: res.message,
         variant: res.success ? 'default' : 'destructive',
       })
+      if (res.success) {
+        router.push(`/account/orders/${order._id}`)
+      }
     } catch (error) {
       console.error('Error approving PayPal order:', error)
       toast({
